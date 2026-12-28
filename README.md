@@ -73,13 +73,6 @@ Andere Marken bekommen STL statt eines Projekts. Getestet ist nur das Profil des
 
 Fehlt eines, zeichnet der Symbolgenerator es aus einfachen Formen, aus dem 3D-Modell des Geräts oder aus einer SVG. Anleitung in [schilder.md](makpac-organizer/references/schilder.md).
 
-## Was du wissen solltest
-
-- Der Innenumriss stammt aus einem Koffermodell, das sein Autor selbst nicht maßstäblich nennt. Er ist an drei veröffentlichten Inlays für echte Koffer gegengeprüft. Rippenhöhe, Scharnierschiene und die Unterseite des Deckels sind abgeleitet oder geschätzt, siehe [masse.md](makpac-organizer/references/masse.md).
-- Beim DBO180 sind Schleifer und Staubbox nach Bildern nachgebaut, nicht am Gerät gemessen.
-- Vor dem Druck Gerät und Scheiben an ihre Stelle in den leeren Koffer stellen und den Deckel schließen.
-- PLA wird ab etwa 60 °C weich, also nicht im Sommer im Auto lassen.
-
 ## Mitmachen
 
 Am meisten helfen Rückmeldungen aus echten Koffern, neue Gerätemodelle in `assets/geraete/` und Symbole. Vor einem Pull Request: `pip install pytest`, dann `python -m pytest tests`.
