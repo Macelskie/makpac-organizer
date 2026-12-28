@@ -73,10 +73,6 @@ Andere Marken bekommen STL statt eines Projekts. Getestet ist nur das Profil des
 
 Fehlt eines, zeichnet der Symbolgenerator es aus einfachen Formen, aus dem 3D-Modell des Geräts oder aus einer SVG. Anleitung in [schilder.md](makpac-organizer/references/schilder.md).
 
-## Mitmachen
-
-Am meisten helfen Rückmeldungen aus echten Koffern, neue Gerätemodelle in `assets/geraete/` und Symbole. Vor einem Pull Request: `pip install pytest`, dann `python -m pytest tests`.
-
 ## Dank und Lizenzen
 
 **Danke an [suit](https://www.printables.com/@suit)** für [Makita MAKPAC Mini; Size 1, 2, 3 and 4](https://www.printables.com/model/493109-makita-makpac-mini-size-1-2-3-and-4-50-scale). Ohne dieses Koffermodell gäbe es keine Ansichten und keine Passungsprüfung. Schau vorbei und lass ein Like da, den kleinen Koffer kann man dort auch drucken.
