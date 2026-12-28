@@ -2,7 +2,7 @@
 
 Bauregeln für Wände, Verbinder und Druck. Wie die Einlage aussehen soll und wie der Plan geht, steht in `einlage.md`.
 
-Die meisten Zahlen stammen aus der offenen Vorlage in `assets/3d_builds/basis/`, für alle vier Größen gebaut und gegen den Innenumriss geprüft (engste Stelle 0,8 mm). Gedruckt und im echten Koffer probiert ist noch nichts. Zahlen hier sind darum Startwerte.
+Die meisten Zahlen stammen aus der offenen Vorlage in `assets/3d_builds/basis/`, für alle vier Größen gebaut und gegen den Innenumriss geprüft (engste Stelle 0,8 mm). Zahlen hier sind Startwerte.
 
 ## Aufteilen
 

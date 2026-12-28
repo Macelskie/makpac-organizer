@@ -9,5 +9,3 @@ Erste öffentliche Fassung.
 - Schild- und Symbolgenerator, elf Symbole
 - Einstellungen je Thema in `einstellungen/`, Übernahme anderer Bambu-Drucker aus einem Projekt
 - Beispiel: Makita DBO180 mit Staubbox, Scheiben und Saugadapter
-
-Noch nicht im echten Koffer geprüft.
