@@ -1,6 +1,6 @@
 # Änderungen
 
-## 0.1.0, noch nicht veröffentlicht
+## 0.1.0, 28.12.2026
 
 Erste öffentliche Fassung.
 
