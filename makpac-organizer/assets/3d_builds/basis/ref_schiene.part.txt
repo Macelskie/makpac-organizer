@@ -1,0 +1,17 @@
+partdown 3
+part "MAKPAC-Scharnierschiene" {
+  material "ABS"
+  color "#2b8c99"
+  bought
+
+  // Querstrebe zwischen den Scharnierstiften, sie hält den Deckel. rough: nach Fotos des echten Koffers geschätzt.
+  param durchmesser = 22 mm "Durchmesser"
+  param laenge = 340 mm "Länge"
+  sketch profil on yz(-laenge / 2) {
+    rohr = circle(d: durchmesser, center: [0, 0])
+    lippe = rect(5 mm, 20 mm, center: [7 mm, -10 mm])
+    form = rohr + lippe
+  }
+  schiene = extrude(profil, laenge)
+  frame ursprung = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

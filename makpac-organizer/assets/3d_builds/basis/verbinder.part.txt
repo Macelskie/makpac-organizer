@@ -1,0 +1,22 @@
+partdown 3
+part "Verbinder" {
+  material "PLA"
+  color "#1e1e1e"
+  made by print(walls: 3, infill: 8, layer: 0.24 mm, supports: false)
+  or made by print(walls: 3, infill: 8, layer: 0.24 mm, supports: false), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  param laenge = 54 mm "Länge"
+  param breite = 10.8 mm "Breite"
+  param kopf = 6.6 mm "Dicke außen"
+  param taille = 3.4 mm "Dicke in der Mitte"
+  // Tiefster Punkt der Nut über dem Kofferboden.
+  param nut_z = 31 mm "Nutgrund über Kofferboden"
+
+  // Doppelter Schwalbenschwanz, er hält beide Hälften zusammen.
+  sketch querschnitt on xy { umriss = polygon([[-breite / 2, -kopf / 2], [0, -taille / 2], [breite / 2, -kopf / 2], [breite / 2, kopf / 2], [0, taille / 2], [-breite / 2, kopf / 2]]) }
+  stab = extrude(querschnitt, laenge)
+
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(stab.start, at: [0, 0])
+}

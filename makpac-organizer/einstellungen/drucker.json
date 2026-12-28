@@ -1,0 +1,13 @@
+{
+  "hinweis": "Dein Drucker. Anderer Bambu-Drucker: makpac_drucker.py --aus-3mf nimmt alles aus einem gespeicherten Projekt. Anderer Hersteller: projektprofil auf null, dann gibt es STL statt Projekt.",
+  "eingerichtet": false,
+  "modell": "Bambu Lab P1S",
+  "bett_mm": [
+    256,
+    256,
+    256
+  ],
+  "duese_mm": 0.4,
+  "farbwechsler": true,
+  "projektprofil": "p1s_profil.json"
+}

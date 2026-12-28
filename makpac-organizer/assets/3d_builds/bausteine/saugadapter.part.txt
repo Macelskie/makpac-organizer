@@ -1,0 +1,31 @@
+partdown 3
+part "@TITEL@" {
+  material "PLA"
+  color "@FARBE@"
+  made by print(walls: 4, infill: 40, layer: 0.2 mm, supports: false)
+  or made by print(walls: 4, infill: 40, layer: 0.2 mm, supports: false), material "PETG"
+
+  // why: Beide Innenmaße stammen von Teilen, die schon passen.
+  param rohr_d = @IA@ mm "Innen, Saugerseite"
+  param muffe_d = @AA@ mm "Außen, Saugerseite"
+  param muffe_l = @LA@ mm "Stecktiefe Saugerrohr"
+  param stutzen_i = @IB@ mm "Innen, Geräteseite"
+  param stutzen_a = @AB@ mm "Außen, Geräteseite"
+  param stutzen_l = @LB@ mm "Stecktiefe Gerätestutzen"
+  param konus_l = @KONUS@ mm "Länge Übergang"
+  let z1 = muffe_l + konus_l
+  let laenge = z1 + stutzen_l
+
+  // In einem Zug gedreht. Der Trichter innen ist zugleich der Anschlag für das Saugerrohr.
+  sketch halb on xz {
+    profil = polygon([[rohr_d / 2 + 1.7 mm, 0], [muffe_d / 2 - 0.6 mm, 0], [muffe_d / 2, 0.6 mm], [muffe_d / 2, muffe_l + 3 mm], [stutzen_a / 2, z1 + 2 mm], [stutzen_a / 2, laenge - 0.4 mm], [stutzen_a / 2 - 0.4 mm, laenge], [stutzen_i / 2 + 0.8 mm, laenge], [stutzen_i / 2, laenge - 1.2 mm], [stutzen_i / 2, z1], [rohr_d / 2, muffe_l], [rohr_d / 2, 1.7 mm]])
+  }
+  rohr = revolve(halb, axis: y)
+  // Flache Griffmulden rundum, damit er sich auch mit staubigen Fingern abziehen lässt.
+  sketch rillen_plan on xy(35 mm) { rillen = spin(circle(d: 9 mm, center: [muffe_d / 2 + 3.5 mm, 0]), count: 16) }
+  rillen = cut(rillen_plan, depth: 26 mm)
+
+  frame fuss = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame liegend = place(origin: [0, 0, 0], z: [0, 1, 0], x: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

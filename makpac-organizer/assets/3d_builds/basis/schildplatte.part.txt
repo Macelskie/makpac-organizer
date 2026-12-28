@@ -1,0 +1,21 @@
+partdown 3
+part "Schildplatte" {
+  material "PLA"
+  color "#1e1e1e"
+  made by print(walls: 3, infill: 15, layer: 0.2 mm, supports: false, multicolor: true, piece: "schild")
+  or made by laser, material "Acrylic" (density: 1190 kg/m3)
+
+  param breite = 164 mm "Breite"
+  param hoehe = 100 mm "Höhe"
+  param dicke = 2 mm "Dicke"
+  param radius = 16.5 mm "Radius oben"
+
+  // Unten gerade Ecken, damit das Schild bis an die Unterkante reicht.
+  sketch umriss_plan on xy { umriss = rect(breite, hoehe, corner: [0, 0, radius, radius]) }
+  platte = extrude(umriss_plan, dicke)
+
+  frame rueckseite = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame vorderseite = place(origin: [0, 0, dicke], z: [0, 0, 1], x: [1, 0, 0])
+  // Liegt mit der Rückseite auf dem Bett, das Motiv zeigt nach oben.
+  frame print_bed = place(platte.bottom, at: [0, 0])
+}

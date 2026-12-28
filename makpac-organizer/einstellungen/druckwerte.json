@@ -1,0 +1,10 @@
+{
+  "hinweis": "Schichthöhe und Brim in mm, Füllung in Prozent, oben und unten in Schichten. Warum so: references/filament.md. vergleich ist nur der Maßstab für --vergleich.",
+  "arten": {
+    "einsatz": {"schicht": 0.24, "waende": 2, "oben": 4, "unten": 2, "muster": "lightning", "fuellung": 10, "brim": 0},
+    "fest": {"schicht": 0.24, "waende": 2, "oben": 4, "unten": 2, "muster": "gyroid", "fuellung": 8, "brim": 0},
+    "kleinteile": {"schicht": 0.24, "waende": 4, "oben": 4, "unten": 3, "muster": "gyroid", "fuellung": 15, "brim": 5},
+    "schild": {"schicht": 0.2, "waende": 3, "oben": 4, "unten": 3, "muster": "gyroid", "fuellung": 15, "brim": 0},
+    "vergleich": {"schicht": 0.24, "waende": 2, "oben": 4, "unten": 3, "muster": "gyroid", "fuellung": 8, "brim": 0}
+  }
+}

@@ -1,0 +1,37 @@
+partdown 3
+part "MAKPAC-Freiraum" {
+  material "Air" (density: 1.2 kg/m3)
+  color "#5fa8b0"
+  bought
+
+  // Nutzraum aller vier Größen. Der Umriss innen ist überall gleich, nur die Höhe ändert sich.
+  // Belegt durch das 3D-Modell des Koffers und drei Einlagen, die in echten MAKPAC sitzen.
+  // -Y ist vorn (Verschlüsse), +Y das Scharnier, Z = 0 der Kofferboden.
+  param groesse: count = 2 in 1..4 "Koffergröße"
+  param luft = 0.6 mm "Luft zur Kofferwand"
+  // Der Einsatz hat eine glatte Unterseite und liegt auf den rund 2,8 mm hohen Bodenrippen auf.
+  param auflage = 3 mm "Höhe über dem Kofferboden"
+  param deckelluft = 2 mm "Luft unter dem Deckel"
+
+  // Herstellermaß bis zum Deckel
+  let innenhoehe = [72 mm, 124 mm, 176 mm, 281 mm][groesse - 1]
+  let nutzhoehe = innenhoehe - deckelluft
+
+  let bx = 190.4 mm - luft
+  let vorn = 140.8 mm - luft
+  let hinten = 141.5 mm - luft
+  // Vorn sparen die Verschlüsse beide Ecken aus, am Scharnier ist der Koffer schmaler.
+  let vx1 = 135.1 mm - luft
+  let vy1 = 128.7 mm - luft
+  let vx2 = 175.5 mm - luft
+  let vy2 = 121.8 mm - luft
+  let sx = 175.4 mm - luft
+  let sy = 75.7 mm - luft
+
+  sketch kontur_plan on xy(auflage) { kontur = polygon([[-vx1, -vorn], [vx1, -vorn], [vx1, -vy1], [vx2, -vy1], [vx2, -vy2], [bx, -vy2], [bx, sy], [sx, sy], [sx, hinten], [-sx, hinten], [-sx, sy], [-bx, sy], [-bx, -vy2], [-vx2, -vy2], [-vx2, -vy1], [-vx1, -vy1]], corner: 2 mm) }
+  raum = extrude(kontur_plan, nutzhoehe - auflage)
+  // Hinten oben läuft die Scharnierschiene quer durch den Koffer. rough: Maße aus Fotos geschätzt, dort nichts hinbauen.
+  sketch schiene_plan on yz { schiene = rect(40 mm, 30 mm, center: [132 mm, innenhoehe - 15 mm]) }
+  schiene = cut(schiene_plan)
+  frame ursprung = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

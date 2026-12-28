@@ -1,0 +1,12 @@
+partdown 3
+part "MAKPAC-Unterteil" {
+  material "ABS"
+  color "#2b8c99"
+  bought
+
+  // Der vorhandene Koffer, nur zur Ansicht. 3D-Modell in Originalgröße, CC BY-NC-SA, Netz vereinfacht.
+  param scharnier_z = 114.9 mm "Höhe der Scharnierachse"
+  netz = import("ref_unterteil.stl")
+  frame ursprung = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame scharnier = place(origin: [0, 136.5 mm, scharnier_z], z: [-1, 0, 0], x: [0, 1, 0])
+}

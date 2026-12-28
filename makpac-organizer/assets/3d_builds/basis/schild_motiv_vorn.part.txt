@@ -1,0 +1,18 @@
+partdown 3
+part "Motiv vorn" {
+  material "PLA"
+  color "@SCHRIFT@"
+  made by print(walls: 3, infill: 15, layer: 0.2 mm, supports: false, multicolor: true, piece: "schild")
+
+  param breite = 164 mm "Schildbreite"
+  param hoehe = 100 mm "Schildhöhe"
+  param erhaben = 1 mm "Höhe des Motivs"
+
+  // Aus dem Schildgenerator. Die Seite der SVG ist so groß wie das Schild, das Motiv sitzt dadurch richtig.
+  sketch motiv_plan on xy {
+    datei = import("schild_vorn.svg")
+    form = move(datei, by: [-breite / 2, -hoehe / 2])
+  }
+  motiv = extrude(motiv_plan, erhaben)
+  frame unterseite = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

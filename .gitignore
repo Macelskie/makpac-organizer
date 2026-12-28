@@ -1,0 +1,16 @@
+# Eigene Einstellungen neben dem Skill, und eine Schrift, die nicht weitergegeben werden darf
+makpac_einstellungen/
+makpac-organizer/assets/schrift/LaFemmeMakita*
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.DS_Store
+Thumbs.db
+*.skill
+
+# Ergebnisse
+/koffer/
+/plan.png
+/plan_ausgeglichen.json

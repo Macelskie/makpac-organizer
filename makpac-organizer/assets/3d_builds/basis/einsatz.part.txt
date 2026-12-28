@@ -1,0 +1,78 @@
+partdown 3
+part "Einsatzviertel" {
+  material "PLA"
+  color "@EINSATZ@"
+  made by print(walls: 2, infill: 8, layer: 0.24 mm, supports: false)
+  or made by print(walls: 2, infill: 8, layer: 0.24 mm, supports: false), material "PETG"
+
+  use verbinder = part("verbinder.part")
+  param groesse: count = 2 in 1..4 "Koffergröße"
+  use koffer = part("freiraum.part", groesse: groesse)
+  param teil: count = 0 in 0..3 "Viertel (0 vorn links, 1 vorn rechts, 2 hinten links, 3 hinten rechts)"
+  let rechts = [0, 1, 0, 1][teil]
+  let hinten = [0, 0, 1, 1][teil]
+
+  param boden = 3.2 mm "Bodendicke"
+  param aussenwand = 2.4 mm "Außenwand"
+  param laengswand = 5.4 mm "Lange Wände"
+  param querwand = 4.4 mm "Querwände"
+  param passung = 0.2 mm "Spiel Verbinder je Seite"
+  param fuge = 0.08 mm "Halbe Trennfuge"
+  let wandhoehe = [45 mm, 70 mm, 90 mm, 110 mm][groesse - 1]
+
+  // Aufteilung: hier die Fächer festlegen. Geteilt wird bei x = 0 und y = 0, weil 380 x 281 mm auf kein 256er-Bett passt.
+  // Jede Wand über eine Fuge trägt dort einen Verbinder, also mindestens eine Wand je Fuge. Keine Wand auf eine Fuge legen.
+  let laengs_y = [-45 mm, 40 mm]
+  let quer_x = [-95 mm, 95 mm]
+  let z0 = koffer.auflage
+  let oben = z0 + wandhoehe
+
+  // Glatter Boden, er liegt auf den Bodenrippen auf.
+  sketch boden_plan on xy(z0) { flaeche = rect(400 mm, 300 mm) }
+  bodenplatte = extrude(boden_plan, boden)
+
+  // Umlaufende Außenwand entlang der Kofferkontur.
+  sketch aussen_plan on xy(z0) {
+    kontur = polygon([[-koffer.vx1, -koffer.vorn], [koffer.vx1, -koffer.vorn], [koffer.vx1, -koffer.vy1], [koffer.vx2, -koffer.vy1], [koffer.vx2, -koffer.vy2], [koffer.bx, -koffer.vy2], [koffer.bx, koffer.sy], [koffer.sx, koffer.sy], [koffer.sx, koffer.hinten], [-koffer.sx, koffer.hinten], [-koffer.sx, koffer.sy], [-koffer.bx, koffer.sy], [-koffer.bx, -koffer.vy2], [-koffer.vx2, -koffer.vy2], [-koffer.vx2, -koffer.vy1], [-koffer.vx1, -koffer.vy1]], corner: 2 mm)
+    ring = kontur - offset(kontur, -aussenwand)
+  }
+  aussenrand = extrude(aussen_plan, wandhoehe)
+
+  // Fachwände, die Enden kappt der Zuschnitt unten.
+  sketch laengs_plan on xy(z0) { waende = repeat(rect(400 mm, laengswand), at: [[0, laengs_y[0]], [0, laengs_y[1]]]) }
+  laengswaende = extrude(laengs_plan, wandhoehe)
+  sketch quer_plan on xy(z0) { waende = repeat(rect(querwand, 300 mm), at: [[quer_x[0], 0], [quer_x[1], 0]]) }
+  querwaende = extrude(quer_plan, wandhoehe)
+
+  // Säulen an den Trennfugen für die Verbinder.
+  sketch saeulen_plan on xy(z0) {
+    laengs = repeat(rect(17.2 mm, 10.8 mm), at: [[0, laengs_y[0]], [0, laengs_y[1]]])
+    quer = repeat(rect(10.8 mm, 17.2 mm), at: [[quer_x[0], 0], [quer_x[1], 0]])
+    form = laengs + quer
+  }
+  saeulen = extrude(saeulen_plan, wandhoehe)
+  let kb = verbinder.breite / 2
+  let kk = verbinder.kopf / 2
+  let kt = verbinder.taille / 2
+  sketch keilnut_plan on xy(oben) {
+    profil = polygon([[-kb, -kk], [0, -kt], [kb, -kk], [kb, kk], [0, kt], [-kb, kk]])
+    laengs = repeat(offset(profil, passung), at: [[0, laengs_y[0]], [0, laengs_y[1]]])
+    quer = repeat(turn(offset(profil, passung), 90 deg), at: [[quer_x[0], 0], [quer_x[1], 0]])
+    form = laengs + quer
+  }
+  keilnuten = cut(keilnut_plan, depth: wandhoehe - 12 mm)
+  let keil_laenge = wandhoehe - 14 mm
+
+  // Außenform folgt immer dem Koffer.
+  passform = cut(import: koffer, outside: true)
+  fuge_x = split(by: yz([-fuge, fuge][rechts]), half: rechts)
+  // xz zeigt nach -Y, daher ist die Hälfte 1 vorn.
+  fuge_y = split(by: xz([fuge, -fuge][hinten]), half: 1 - hinten)
+
+  frame ursprung = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut_1 = place(origin: [0, laengs_y[0], z0 + 12.05 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut_2 = place(origin: [0, laengs_y[1], z0 + 12.05 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut_3 = place(origin: [quer_x[0], 0, z0 + 12.05 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame nut_4 = place(origin: [quer_x[1], 0, z0 + 12.05 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame print_bed = place(origin: [[-94 mm, 94 mm][rechts], [-69 mm, 69 mm][hinten], z0], z: [0, 0, -1], x: [1, 0, 0])
+}

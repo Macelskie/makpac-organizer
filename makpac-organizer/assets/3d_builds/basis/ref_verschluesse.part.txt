@@ -1,0 +1,11 @@
+partdown 3
+part "MAKPAC-Verschlüsse und Scharnierstifte" {
+  material "ABS"
+  color "#24282b"
+  bought
+
+  // Nur zur Ansicht, nicht drucken. Mini-Nachbau (50 %), auf doppelte Größe gebracht und Netz verkleinert.
+  // Kein maßstäbliches Modell des echten Koffers. Lizenz CC BY-NC-SA.
+  netz = import("ref_verschluesse.stl")
+  frame ursprung = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

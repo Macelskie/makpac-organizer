@@ -1,0 +1,49 @@
+partdown 3
+assembly "MAKPAC-Einsatz" {
+  param groesse: count = 2 in 1..4 "Koffergröße"
+  // Deckel, Griff und Verschlüsse liegen als Netz für Größe 2 vor und wandern mit der Kofferhöhe.
+  let dz = [-52.5 mm, 0 mm, 52.5 mm, 157.5 mm][groesse - 1]
+  let schild_h = [49 mm, 100 mm, 153 mm, 253 mm][groesse - 1]
+  let schild_z = schild_h / 2 - 1.6 mm
+
+  use vorn_links = part("einsatz.part", groesse: groesse, teil: 0)
+  use vorn_rechts = part("einsatz.part", groesse: groesse, teil: 1)
+  use hinten_links = part("einsatz.part", groesse: groesse, teil: 2)
+  use hinten_rechts = part("einsatz.part", groesse: groesse, teil: 3)
+  joint sitz_1 = fixed(world, vorn_links.ursprung, same_way: true)
+  joint sitz_2 = fixed(vorn_links.ursprung, vorn_rechts.ursprung, same_way: true)
+  joint sitz_3 = fixed(vorn_links.ursprung, hinten_links.ursprung, same_way: true)
+  joint sitz_4 = fixed(vorn_links.ursprung, hinten_rechts.ursprung, same_way: true)
+  use verbinder = part("verbinder.part", copies: 4, laenge: vorn_links.keil_laenge)
+  joint steck_1 = fixed(vorn_links.nut_1, verbinder[0].fuss, same_way: true)
+  joint steck_2 = fixed(vorn_links.nut_2, verbinder[1].fuss, same_way: true)
+  joint steck_3 = fixed(vorn_links.nut_3, verbinder[2].fuss, same_way: true)
+  joint steck_4 = fixed(vorn_links.nut_4, verbinder[3].fuss, same_way: true)
+
+  // Vorhandener Koffer, Deckel klappt am Scharnier auf.
+  use ref_unterteil = part("ref_unterteil.part", scharnier_z: 114.9 mm + dz)
+  use ref_deckel = part("ref_deckel.part")
+  use ref_griff = part("ref_griff.part")
+  use ref_verschluesse = part("ref_verschluesse.part")
+  use ref_fuesse = part("ref_fuesse.part")
+  use ref_schiene = part("ref_schiene.part")
+  joint koffer = fixed(vorn_links.ursprung, ref_unterteil.ursprung, same_way: true)
+  joint deckel_auf = revolute(ref_unterteil.scharnier, ref_deckel.scharnier, same_way: true, limit: 0..100 deg, at: 0 deg)
+  joint griff = fixed(ref_deckel.ursprung, ref_griff.ursprung, same_way: true)
+  joint fuesse = fixed(vorn_links.ursprung, ref_fuesse.ursprung, same_way: true)
+  frame schienen_lage = place(origin: [0, 129 mm, 116 mm + dz], z: [0, 0, 1], x: [1, 0, 0])
+  joint schiene = fixed(schienen_lage, ref_schiene.ursprung, same_way: true)
+  frame verschluss_lage = place(origin: [0, 0, dz], z: [0, 0, 1], x: [1, 0, 0])
+  joint verschluesse = fixed(verschluss_lage, ref_verschluesse.ursprung, same_way: true)
+
+  // Drei Schilder, bündig zur Unterkante.
+  use schild_vorn = assembly("schild_vorn.asm", hoehe: schild_h)
+  use schild_rechts = assembly("schild_rechts.asm", hoehe: schild_h)
+  use schild_links = assembly("schild_links.asm", hoehe: schild_h)
+  frame feld_vorn = place(origin: [0, -144.5 mm, schild_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame feld_rechts = place(origin: [194.5 mm, -35 mm, schild_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame feld_links = place(origin: [-194.5 mm, -35 mm, schild_z], z: [-1, 0, 0], x: [0, -1, 0])
+  joint klebt_vorn = fixed(feld_vorn, schild_vorn.platte.rueckseite, same_way: true)
+  joint klebt_rechts = fixed(feld_rechts, schild_rechts.platte.rueckseite, same_way: true)
+  joint klebt_links = fixed(feld_links, schild_links.platte.rueckseite, same_way: true)
+}

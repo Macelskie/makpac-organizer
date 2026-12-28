@@ -1,0 +1,32 @@
+{
+  "hinweis": "Deine Rollen und wofür sie da sind. profil ist der Name der Voreinstellung in Bambu Studio, farbe nur für Vorschau und Projekt, dichte in g/cm³ fürs Gewicht.",
+  "filamente": {
+    "einsatz": {
+      "material": "PLA",
+      "name": "PLA Petrol",
+      "profil": "Bambu PLA Matte @BBL P1S 0.4 nozzle",
+      "farbe": "#07737A",
+      "dichte": 1.32
+    },
+    "dunkel": {
+      "material": "PLA",
+      "name": "PLA Schwarz",
+      "profil": "Bambu PLA Matte @BBL P1S 0.4 nozzle",
+      "farbe": "#1E1E1E",
+      "dichte": 1.32
+    },
+    "hell": {
+      "material": "PLA",
+      "name": "PLA Weiß",
+      "profil": "Bambu PLA Matte @BBL P1S 0.4 nozzle",
+      "farbe": "#F4F4F4",
+      "dichte": 1.32
+    }
+  },
+  "verwendung": {
+    "einsatz": "einsatz",
+    "kleinteile": "dunkel",
+    "schild_platte": "dunkel",
+    "schild_schrift": "hell"
+  }
+}

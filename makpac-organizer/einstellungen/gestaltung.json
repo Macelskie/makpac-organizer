@@ -1,0 +1,17 @@
+{
+  "hinweis": "Aussehen von Einlage und Schildern. Einzelne Pläne können rand, blockhoehe und kehlen überschreiben.",
+  "rand_mm": 12,
+  "blockhoehe_max_mm": {
+    "1": 45,
+    "2": 64,
+    "3": 90,
+    "4": 110
+  },
+  "hohlkehlen": true,
+  "schild_vorn": "text",
+  "schild_seite": "symbol",
+  "schriften": [
+    "LaFemmeMakita.otf",
+    "BarlowCondensed-ExtraBoldItalic.ttf"
+  ]
+}

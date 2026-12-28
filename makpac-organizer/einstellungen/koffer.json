@@ -1,0 +1,25 @@
+{
+  "hinweis": "Nur ausfüllen, wenn am eigenen Koffer gemessen. Lichte Maße in der Mitte, in mm. null heißt: Werte aus references/masse.md.",
+  "gemessen_mm": {
+    "1": {
+      "breite": null,
+      "tiefe": null,
+      "hoehe": null
+    },
+    "2": {
+      "breite": null,
+      "tiefe": null,
+      "hoehe": null
+    },
+    "3": {
+      "breite": null,
+      "tiefe": null,
+      "hoehe": null
+    },
+    "4": {
+      "breite": null,
+      "tiefe": null,
+      "hoehe": null
+    }
+  }
+}

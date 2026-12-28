@@ -1,0 +1,8 @@
+partdown 3
+assembly "Schild vorn" {
+  // Platte und Motiv sind ein zweifarbiges Druckteil.
+  param hoehe = 100 mm "Höhe"
+  use platte = part("schildplatte.part", breite: 164 mm, hoehe: hoehe)
+  use motiv = part("schild_motiv_vorn.part", hoehe: hoehe)
+  joint aufgesetzt = fixed(platte.vorderseite, motiv.unterseite, same_way: true)
+}

@@ -1,0 +1,17 @@
+{
+  "groesse": 2,
+  "titel": "Exzenterschleifer DBO180",
+  "text": ["Exzenterschleifer", "DBO180"],
+  "symbol": "exzenterschleifer",
+  "rand": 12,
+  "teile": [
+    {"name": "schleifer", "titel": "Makita DBO180", "modell": "makita_dbo180.stl", "mitte": [-98.3, -11.9], "unten": 1.2, "luft": 1.6,
+     "griff": [[-89.9, -97.0, 17, 25, 34], [-89.9, 3.0, 17, 21, 34]], "herkunft": "nach Patentansichten auf 175 x 123 x 153 mm gebaut"},
+    {"name": "adapter", "titel": "Saugadapter", "modell": "saugadapter_35_22.stl", "drehen": [0, -90, 0], "mitte": [-70.0, 56.0], "unten": 33, "luft": 0.8,
+     "griff": [[-85.0, 43.0, 13.5, 13.5, 26], [-85.0, 70.0, 13.5, 13.5, 26]], "farbe": "#1e1e1e", "drucken": true},
+    {"name": "staubkorb", "titel": "Staubbox 135246-0", "modell": "makita_staubbox_135246-0.stl", "mitte": [84.3, 66.4], "luft": [2.5, 4], "griff": false,
+     "herkunft": "nach Makita-Foto und Patentzeichnung auf 155 x 92 x 62 mm gebaut"},
+    {"name": "scheiben", "titel": "Schleifscheiben", "art": "scheiben", "mitte": [85.0, -45.0], "durchmesser": 125,
+     "faecher": [["40", 20], ["60", 19], ["80", 18], ["100", 17], ["150", 16], ["180", 15], ["240", 15.95], ["320", 15.95], ["400", 15.95], ["600", 15.95]]}
+  ]
+}
