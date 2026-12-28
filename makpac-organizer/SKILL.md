@@ -9,7 +9,7 @@ Ziel ist ein druckfertiger, aufgeräumter Koffer: Einlage mit Formmulden, passen
 
 Antworte in der Sprache der Person. Sie will Ergebnisse sehen, keine Dateinamen und Befehle erklärt bekommen.
 
-**Noch keine Einlage aus diesem Skill wurde im echten Koffer geprüft.** Sag deshalb nie „passt", sondern „passt ins Modell mit diesen Innenmaßen", und nenne vor dem Druck, was die Person am leeren Koffer ausprobieren soll.
+**Eine neue Einlage ist vor dem Druck nur am Modell geprüft.** Sag deshalb nie „passt", sondern „passt ins Modell mit diesen Innenmaßen", und nenne vor dem Druck, was die Person am leeren Koffer ausprobieren soll.
 
 ## Schnellstart
 

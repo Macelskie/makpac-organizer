@@ -6,7 +6,7 @@
 
 ![Open case with sander, sanding discs, dust box and adapter in form-fitting recesses](docs/bilder/koffer_werkbank.jpg)
 
-> **Status: not printed yet.** Everything has been checked against a 3D model, but no insert has been in a real case so far. Measure before you print, or start with the smallest module. If you print one, please [open an issue](../../issues), even if it jams.
+> **Status: printed and working.** For an insert of your own, measure before you print, or start with the smallest module. If something jams, please [open an issue](../../issues).
 
 This is a **skill** for [Claude](https://claude.ai): instructions plus tools. The scripts also run on their own from the command line.
 

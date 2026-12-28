@@ -6,7 +6,7 @@
 
 ![Geöffneter Koffer mit Exzenterschleifer, Schleifscheiben, Staubbox und Adapter in passenden Mulden](docs/bilder/koffer_werkbank.jpg)
 
-> **Stand: noch nicht gedruckt.** Alles hier ist am 3D-Modell geprüft, aber noch keine Einlage lag in einem echten Koffer. Miss vor dem Druck nach oder druck zuerst das kleinste Modul. Hast du eine gedruckt? [Schreib ein Issue](../../issues), auch wenn sie klemmt.
+> **Stand: gedruckt und funktioniert.** Bei einer eigenen Einlage miss vor dem Druck nach oder druck zuerst das kleinste Modul. Klemmt etwas? [Schreib ein Issue](../../issues).
 
 Das ist ein **Skill**, also eine Anleitung mit Werkzeugen für [Claude](https://claude.ai). Die Skripte laufen auch ohne Claude auf der Kommandozeile.
 
